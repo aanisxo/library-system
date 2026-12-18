@@ -94,4 +94,23 @@ class BorrowingController extends Controller
         return redirect()->route('borrowings.index')
             ->with('success', 'Borrowing deleted.');
     }
+
+    public function returnBook(Borrowing $borrowing)
+    {
+        if ($borrowing->status === 'Returned') {
+            return back()->with('error', 'This book has already been returned.');
+        }
+
+        DB::transaction(function () use ($borrowing) {
+            $borrowing->update([
+                'return_date' => now()->toDateString(),
+                'status'      => 'Returned',
+            ]);
+            $borrowing->book->increment('copies_available');
+        });
+
+        return redirect()->route('borrowings.index')
+            ->with('success', 'Book returned successfully.');
+    }
+
 }

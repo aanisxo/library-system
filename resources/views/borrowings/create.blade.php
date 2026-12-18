@@ -35,7 +35,7 @@
     <div class="mb-3">
         <label class="form-label">Due Date</label>
         <input type="date" name="due_date" class="form-control"
-               value="{{ old('due_date', date('Y-m-d', strtotime('+14 days'))) }}">
+               value="{{ old('due_date', date('Y-m-d', strtotime('+30 days'))) }}">
     </div>
     <button class="btn btn-primary">Save</button>
     <a href="{{ route('borrowings.index') }}" class="btn btn-secondary">Cancel</a>

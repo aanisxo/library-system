@@ -8,4 +8,9 @@ class Member extends Model
 {
     //So forms can save data
     protected $guarded = [];
+
+    public function borrowings()
+    {
+        return $this->hasMany(Borrowing::class);
+    }
 }

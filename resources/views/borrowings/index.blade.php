@@ -28,6 +28,13 @@
                 </span>
             </td>
             <td>
+                @if ($b->status === 'Borrowed')
+                    <form action="{{ route('borrowings.return', $b) }}" method="POST" class="d-inline">
+                        @csrf
+                        @method('PATCH')
+                        <button class="btn btn-sm btn-success">Return</button>
+                    </form>
+                @endif
                 <a href="{{ route('borrowings.edit', $b) }}" class="btn btn-sm btn-secondary">Edit</a>
                 <form action="{{ route('borrowings.destroy', $b) }}" method="POST" class="d-inline"
                       onsubmit="return confirm('Delete this record?')">
