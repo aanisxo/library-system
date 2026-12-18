@@ -15,6 +15,12 @@
             <a class="nav-link" href="{{ route('members.index') }}">Members</a>
             <a class="nav-link" href="{{ route('borrowings.index') }}">Borrowings</a>
         </div>
+        @auth
+            <form action="{{ route('logout') }}" method="POST" class="ms-auto">
+                @csrf
+                <button class="btn btn-sm btn-outline-light">Logout</button>
+            </form>
+        @endauth
     </div>
 </nav>
 
